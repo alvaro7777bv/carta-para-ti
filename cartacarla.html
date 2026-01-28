@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 💌</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:#fdeff4;
+    overflow:hidden;
+}
+
+/* INTRO */
+#intro{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+    cursor:pointer;
+}
+
+.carta-intro{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    text-align:center;
+    animation:latido 1.5s infinite;
+}
+
+.carta-intro h1{
+    color:#e75480;
+    font-size:28px;
+}
+
+@keyframes latido{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+}
+
+/* CONTENEDOR DE CARTA CON SCROLL */
+#contenido{
+    display:none;
+    position:fixed;
+    inset:0;
+    padding:20px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling: touch; /* para móviles */
+}
+
+/* CARTA */
+.carta{
+    max-width:500px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    animation:aparecer 1.2s ease;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.carta h2{
+    color:#e75480;
+}
+
+.carta h3{
+    color:#e75480;
+    margin-bottom:10px;
+}
+
+.carta p{
+    font-size:17px;
+    line-height:1.6;
+    color:#444;
+}
+
+/* AUDIO */
+.carta audio{
+    width:100%;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+/* CORAZONES */
+.corazon{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:flotar 6s linear forwards;
+}
+
+@keyframes flotar{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" onclick="abrirCarta()">
+    <div class="carta-intro">
+        <h1>💌 Para ti 💌</h1>
+        <p>Toca para abrir</p>
+    </div>
+</div>
+
+<!-- CONTENIDO -->
+<div id="contenido">
+    <div class="carta">
+        <h2>Te amo Carla💖</h2>
+
+        <h3>Nuestra canción 🎵</h3>
+        <audio controls autoplay loop>
+            <source src="musica.mp3" type="audio/mpeg">
+            Tu navegador no soporta el reproductor de audio.
+        </audio>
+
+        <p>
+            Hay una belleza extraña en la forma en que el destino nos cruza con la persona indicada. Antes de ti, el mundo tenía un ritmo distinto, pero desde aquel primer día, todo se detuvo para que yo pudiera observarte.<br><br>
+
+            Me quedé prendado de tus ojos en el primer instante, como quien descubre una verdad que llevaba años buscando. Pero no fue solo tu mirada; fue esa dulzura que emanas, ese trato cálido y humano que me desarmó por completo.<br><br>
+
+            Me enamoré de ti sin resistencia, de esa forma de ser tan tuya que es una mezcla perfecta de ternura y luz. Estar contigo es como habitar en un refugio donde el tiempo no corre.<br><br>
+
+            Tienes esa magia que solo encuentro en los paisajes de los sueños, una delicadeza que lo pinta todo de una paz profunda, como si la vida de repente hubiera tomado ese tono rosita que tanto te define.<br><br>
+
+            Eres atenta, eres linda, y tienes esa capacidad de hacer que lo ordinario se vuelva extraordinario simplemente porque estás ahí.<br><br>
+
+            Lo que compartimos, esas aficiones que nos unen y esos mundos de fantasía que ambos amamos, son solo el hilo que termina de bordar nuestra conexión.<br><br>
+
+            Pero si hay un momento que guardo bajo llave en el rincón más sagrado de mi memoria, es aquella noche en que la ciudad fue nuestra. Te llevé a probar algo nuevo, algo tan sencillo como unos tacos, sin saber que esa salida terminaría siendo el mapa de mi felicidad.<br><br>
+
+            Subimos a lo alto, al Cerro, y recuerdo que el aire se sentía distinto. Teníamos a Guayaquil rendida a nuestros pies; un mar de luces doradas que centelleaban en la oscuridad, como si todas las estrellas del cielo hubieran bajado para vernos.<br><br>
+
+            Y ahí, con el murmullo de la ciudad a lo lejos y el latido de mi corazón a punto de estallar, ocurrió. Nuestro primer beso.<br><br>
+
+            En ese segundo, el mundo se quedó en silencio. Ya no importaba la altura, ni el frío, ni las luces; solo importabas tú.<br><br>
+
+            Fue el beso que me confirmó que quería perderme en tu vida para siempre.<br><br>
+
+            Eres mi presente más dulce y el futuro que quiero construir cada mañana.<br><br>
+
+            <strong>¿Quieres ser mi San Valentín?</strong>
+        </p>
+    </div>
+</div>
+
+<script>
+function abrirCarta(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("contenido").style.display="block";
+    setInterval(crearCorazon, 400);
+}
+
+function crearCorazon(){
+    const c=document.createElement("div");
+    c.className="corazon";
+    c.innerHTML="❤️";
+    c.style.left=Math.random()*100+"vw";
+    c.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+}
+</script>
+
+</body>
+</html>
